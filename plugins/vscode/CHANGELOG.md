@@ -1,5 +1,10 @@
 # Changelog
 
+## [Unreleased]
+
+- The Home tile shows only while the reader may use VS Code at the Pi workspace (Use on This device there); anyone
+  else gets no tile.
+
 ## [0.2.0]
 
 - The VS Code server box at the bottom of the coding rail's sidebar (a `CodingRailSections` body group after Archive):
