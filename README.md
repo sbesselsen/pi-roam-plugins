@@ -5,6 +5,7 @@ Sebastiaan's personal Pi Roam plugins, kept together in one repository: a Pi Roa
 
 | Plugin | What it does |
 | --- | --- |
+| [`plugins/catppuccin/`](plugins/catppuccin/) | Draw Pi Roam in a Catppuccin flavour: Mocha, Macchiato, Frappé or Latte. |
 | [`plugins/home-tiles/`](plugins/home-tiles/) | Put any Pi app on the Home screen as a tile. |
 | [`plugins/progress/`](plugins/progress/) | A live numbered progress widget beside the chat for the session's agent. |
 | [`plugins/quick-archive/`](plugins/quick-archive/) | Archive a session in one click from its sidebar row. |

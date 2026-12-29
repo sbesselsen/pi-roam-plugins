@@ -1,0 +1,342 @@
+/* Catppuccin for Pi Roam's pages: the four flavours as `--ctp-*` palette custom properties, and Elanor's semantic
+ * colour tokens re-valued from them. The page hold (theme-hold.tsx) sets `data-catppuccin` on <html> to the chosen
+ * flavour; the blocks below do the rest, for Elanor's components and every plugin's CSS at once.
+ *
+ * Specificity: `:root:root[...]` beats the tokens stylesheet's `:root[data-color-scheme=…]` and `:root:not([data-color-scheme])`
+ * whatever order the stylesheets load in; the repeated `:root` costs nothing. Scheme-dependent picks use `light-dark()`,
+ * which follows the `color-scheme` the flavour sets. */
+
+:root[data-catppuccin="mocha"] {
+	color-scheme: dark;
+	--ctp-rosewater: #f5e0dc;
+	--ctp-flamingo: #f2cdcd;
+	--ctp-pink: #f5c2e7;
+	--ctp-mauve: #cba6f7;
+	--ctp-red: #f38ba8;
+	--ctp-maroon: #eba0ac;
+	--ctp-peach: #fab387;
+	--ctp-yellow: #f9e2af;
+	--ctp-green: #a6e3a1;
+	--ctp-teal: #94e2d5;
+	--ctp-sky: #89dceb;
+	--ctp-sapphire: #74c7ec;
+	--ctp-blue: #89b4fa;
+	--ctp-lavender: #b4befe;
+	--ctp-text: #cdd6f4;
+	--ctp-subtext1: #bac2de;
+	--ctp-subtext0: #a6adc8;
+	--ctp-overlay2: #9399b2;
+	--ctp-overlay1: #7f849c;
+	--ctp-overlay0: #6c7086;
+	--ctp-surface2: #585b70;
+	--ctp-surface1: #45475a;
+	--ctp-surface0: #313244;
+	--ctp-base: #1e1e2e;
+	--ctp-mantle: #181825;
+	--ctp-crust: #11111b;
+}
+
+:root[data-catppuccin="macchiato"] {
+	color-scheme: dark;
+	--ctp-rosewater: #f4dbd6;
+	--ctp-flamingo: #f0c6c6;
+	--ctp-pink: #f5bde6;
+	--ctp-mauve: #c6a0f6;
+	--ctp-red: #ed8796;
+	--ctp-maroon: #ee99a0;
+	--ctp-peach: #f5a97f;
+	--ctp-yellow: #eed49f;
+	--ctp-green: #a6da95;
+	--ctp-teal: #8bd5ca;
+	--ctp-sky: #91d7e3;
+	--ctp-sapphire: #7dc4e4;
+	--ctp-blue: #8aadf4;
+	--ctp-lavender: #b7bdf8;
+	--ctp-text: #cad3f5;
+	--ctp-subtext1: #b8c0e0;
+	--ctp-subtext0: #a5adcb;
+	--ctp-overlay2: #939ab7;
+	--ctp-overlay1: #8087a2;
+	--ctp-overlay0: #6e738d;
+	--ctp-surface2: #5b6078;
+	--ctp-surface1: #494d64;
+	--ctp-surface0: #363a4f;
+	--ctp-base: #24273a;
+	--ctp-mantle: #1e2030;
+	--ctp-crust: #181926;
+}
+
+:root[data-catppuccin="frappe"] {
+	color-scheme: dark;
+	--ctp-rosewater: #f2d5cf;
+	--ctp-flamingo: #eebebe;
+	--ctp-pink: #f4b8e4;
+	--ctp-mauve: #ca9ee6;
+	--ctp-red: #e78284;
+	--ctp-maroon: #ea999c;
+	--ctp-peach: #ef9f76;
+	--ctp-yellow: #e5c890;
+	--ctp-green: #a6d189;
+	--ctp-teal: #81c8be;
+	--ctp-sky: #99d1db;
+	--ctp-sapphire: #85c1dc;
+	--ctp-blue: #8caaee;
+	--ctp-lavender: #babbf1;
+	--ctp-text: #c6d0f5;
+	--ctp-subtext1: #b5bfe2;
+	--ctp-subtext0: #a5adce;
+	--ctp-overlay2: #949cbb;
+	--ctp-overlay1: #838ba7;
+	--ctp-overlay0: #737994;
+	--ctp-surface2: #626880;
+	--ctp-surface1: #51576d;
+	--ctp-surface0: #414559;
+	--ctp-base: #303446;
+	--ctp-mantle: #292c3c;
+	--ctp-crust: #232634;
+}
+
+:root[data-catppuccin="latte"] {
+	color-scheme: light;
+	--ctp-rosewater: #dc8a78;
+	--ctp-flamingo: #dd7878;
+	--ctp-pink: #ea76cb;
+	--ctp-mauve: #8839ef;
+	--ctp-red: #d20f39;
+	--ctp-maroon: #e64553;
+	--ctp-peach: #fe640b;
+	--ctp-yellow: #df8e1d;
+	--ctp-green: #40a02b;
+	--ctp-teal: #179299;
+	--ctp-sky: #04a5e5;
+	--ctp-sapphire: #209fb5;
+	--ctp-blue: #1e66f5;
+	--ctp-lavender: #7287fd;
+	--ctp-text: #4c4f69;
+	--ctp-subtext1: #5c5f77;
+	--ctp-subtext0: #6c6f85;
+	--ctp-overlay2: #7c7f93;
+	--ctp-overlay1: #8c8fa1;
+	--ctp-overlay0: #9ca0b0;
+	--ctp-surface2: #acb0be;
+	--ctp-surface1: #bcc0cc;
+	--ctp-surface0: #ccd0da;
+	--ctp-base: #eff1f5;
+	--ctp-mantle: #e6e9ef;
+	--ctp-crust: #dce0e8;
+}
+
+/* Elanor's semantic colour tokens, from the active flavour's palette. The tokens that only point at another token
+ * (a checkbox's fill at `background-fill-selected`, an icon at its text colour) follow from these. */
+:root:root[data-catppuccin] {
+	/* Surfaces */
+	--semantic-color-background-canvas: var(--ctp-base);
+	--semantic-color-background-surface: var(--ctp-mantle);
+	--semantic-color-background-skeleton: var(--ctp-surface1);
+	--semantic-color-background-media: var(--ctp-crust);
+	--semantic-color-background-activity: color-mix(in srgb, var(--ctp-text) 4%, transparent);
+	--semantic-color-background-backdrop: color-mix(
+		in srgb,
+		light-dark(var(--ctp-text), var(--ctp-crust)) 15%,
+		transparent
+	);
+	--semantic-color-background-scrim: color-mix(
+		in srgb,
+		light-dark(var(--ctp-text), var(--ctp-crust)) 50%,
+		transparent
+	);
+	--semantic-color-background-scrim-hover: color-mix(
+		in srgb,
+		light-dark(var(--ctp-text), var(--ctp-crust)) 15%,
+		transparent
+	);
+
+	/* Switches */
+	--semantic-color-background-switch: light-dark(var(--ctp-surface2), var(--ctp-overlay0));
+	--semantic-color-background-switch-knob: var(--ctp-base);
+
+	/* Data series, in a fixed hue order */
+	--semantic-color-background-fill-data-viz-100: var(--ctp-blue);
+	--semantic-color-background-fill-data-viz-200: var(--ctp-green);
+	--semantic-color-background-fill-data-viz-300: var(--ctp-yellow);
+	--semantic-color-background-fill-data-viz-400: var(--ctp-peach);
+	--semantic-color-background-fill-data-viz-500: var(--ctp-mauve);
+	--semantic-color-background-fill-data-viz-600: var(--ctp-sky);
+	--semantic-color-background-fill-data-viz-700: var(--ctp-teal);
+	--semantic-color-background-fill-data-viz-800: var(--ctp-red);
+	--semantic-color-background-fill-data-viz-900: var(--ctp-pink);
+	--semantic-color-background-fill-data-viz-1000: var(--ctp-sapphire);
+
+	/* Ghost fills: clear at rest, an accent's faint tint hovered and pressed */
+	--semantic-color-background-fill-ghost: transparent;
+	--semantic-color-background-fill-ghost-hover: color-mix(in srgb, var(--ctp-blue) 8%, transparent);
+	--semantic-color-background-fill-ghost-active: color-mix(in srgb, var(--ctp-blue) 16%, transparent);
+	--semantic-color-background-fill-ghost-information: transparent;
+	--semantic-color-background-fill-ghost-information-hover: color-mix(in srgb, var(--ctp-blue) 8%, transparent);
+	--semantic-color-background-fill-ghost-information-active: color-mix(in srgb, var(--ctp-blue) 16%, transparent);
+	--semantic-color-background-fill-ghost-negative: transparent;
+	--semantic-color-background-fill-ghost-negative-hover: color-mix(in srgb, var(--ctp-red) 8%, transparent);
+	--semantic-color-background-fill-ghost-negative-active: color-mix(in srgb, var(--ctp-red) 16%, transparent);
+	--semantic-color-background-fill-ghost-neutral: transparent;
+	--semantic-color-background-fill-ghost-neutral-hover: color-mix(in srgb, var(--ctp-text) 8%, transparent);
+	--semantic-color-background-fill-ghost-neutral-active: color-mix(in srgb, var(--ctp-text) 16%, transparent);
+	--semantic-color-background-fill-ghost-positive: transparent;
+	--semantic-color-background-fill-ghost-positive-hover: color-mix(in srgb, var(--ctp-green) 8%, transparent);
+	--semantic-color-background-fill-ghost-positive-active: color-mix(in srgb, var(--ctp-green) 16%, transparent);
+	--semantic-color-background-fill-ghost-warning-hover: color-mix(in srgb, var(--ctp-yellow) 8%, transparent);
+	--semantic-color-background-fill-ghost-warning-active: color-mix(in srgb, var(--ctp-yellow) 16%, transparent);
+
+	/* The inverse fill: the text colour as a fill, its hover and press a step toward the canvas */
+	--semantic-color-background-fill-inverse: var(--ctp-text);
+	--semantic-color-background-fill-inverse-hover: color-mix(in srgb, var(--ctp-text) 88%, var(--ctp-base));
+	--semantic-color-background-fill-inverse-active: color-mix(in srgb, var(--ctp-text) 78%, var(--ctp-base));
+
+	/* Primary fills: the accent, its hover and press a step toward the text colour */
+	--semantic-color-background-fill-primary: var(--ctp-blue);
+	--semantic-color-background-fill-primary-hover: color-mix(in srgb, var(--ctp-blue) 90%, var(--ctp-text));
+	--semantic-color-background-fill-primary-active: color-mix(in srgb, var(--ctp-blue) 80%, var(--ctp-text));
+	--semantic-color-background-fill-primary-information: var(--ctp-blue);
+	--semantic-color-background-fill-primary-information-hover: color-mix(in srgb, var(--ctp-blue) 90%, var(--ctp-text));
+	--semantic-color-background-fill-primary-information-active: color-mix(
+		in srgb,
+		var(--ctp-blue) 80%,
+		var(--ctp-text)
+	);
+	--semantic-color-background-fill-primary-negative: var(--ctp-red);
+	--semantic-color-background-fill-primary-negative-hover: color-mix(in srgb, var(--ctp-red) 90%, var(--ctp-text));
+	--semantic-color-background-fill-primary-negative-active: color-mix(in srgb, var(--ctp-red) 80%, var(--ctp-text));
+	--semantic-color-background-fill-primary-neutral: light-dark(var(--ctp-subtext0), var(--ctp-overlay2));
+	--semantic-color-background-fill-primary-neutral-hover: color-mix(
+		in srgb,
+		var(--semantic-color-background-fill-primary-neutral) 88%,
+		var(--ctp-text)
+	);
+	--semantic-color-background-fill-primary-neutral-active: color-mix(
+		in srgb,
+		var(--semantic-color-background-fill-primary-neutral) 78%,
+		var(--ctp-text)
+	);
+	--semantic-color-background-fill-primary-positive: var(--ctp-green);
+	--semantic-color-background-fill-primary-positive-hover: color-mix(in srgb, var(--ctp-green) 90%, var(--ctp-text));
+	--semantic-color-background-fill-primary-positive-active: color-mix(in srgb, var(--ctp-green) 80%, var(--ctp-text));
+	--semantic-color-background-fill-primary-warning: var(--ctp-yellow);
+	--semantic-color-background-fill-primary-warning-hover: color-mix(in srgb, var(--ctp-yellow) 90%, var(--ctp-text));
+	--semantic-color-background-fill-primary-warning-active: color-mix(in srgb, var(--ctp-yellow) 80%, var(--ctp-text));
+
+	/* Secondary fills: the surface greys, and an accent's tint on them */
+	--semantic-color-background-fill-secondary: var(--ctp-surface0);
+	--semantic-color-background-fill-secondary-hover: var(--ctp-surface1);
+	--semantic-color-background-fill-secondary-active: var(--ctp-surface2);
+	--semantic-color-background-fill-secondary-information: color-mix(in srgb, var(--ctp-blue) 14%, var(--ctp-surface0));
+	--semantic-color-background-fill-secondary-information-hover: color-mix(
+		in srgb,
+		var(--ctp-blue) 20%,
+		var(--ctp-surface0)
+	);
+	--semantic-color-background-fill-secondary-information-active: color-mix(
+		in srgb,
+		var(--ctp-blue) 28%,
+		var(--ctp-surface0)
+	);
+	--semantic-color-background-fill-secondary-negative: color-mix(in srgb, var(--ctp-red) 14%, var(--ctp-surface0));
+	--semantic-color-background-fill-secondary-negative-hover: color-mix(
+		in srgb,
+		var(--ctp-red) 20%,
+		var(--ctp-surface0)
+	);
+	--semantic-color-background-fill-secondary-negative-active: color-mix(
+		in srgb,
+		var(--ctp-red) 28%,
+		var(--ctp-surface0)
+	);
+	--semantic-color-background-fill-secondary-positive: color-mix(in srgb, var(--ctp-green) 14%, var(--ctp-surface0));
+	--semantic-color-background-fill-secondary-positive-hover: color-mix(
+		in srgb,
+		var(--ctp-green) 20%,
+		var(--ctp-surface0)
+	);
+	--semantic-color-background-fill-secondary-positive-active: color-mix(
+		in srgb,
+		var(--ctp-green) 28%,
+		var(--ctp-surface0)
+	);
+	--semantic-color-background-fill-secondary-warning: color-mix(in srgb, var(--ctp-yellow) 14%, var(--ctp-surface0));
+	--semantic-color-background-fill-secondary-warning-hover: color-mix(
+		in srgb,
+		var(--ctp-yellow) 20%,
+		var(--ctp-surface0)
+	);
+	--semantic-color-background-fill-secondary-warning-active: color-mix(
+		in srgb,
+		var(--ctp-yellow) 28%,
+		var(--ctp-surface0)
+	);
+
+	/* The selected fill: the accent, with the base colour on it (the icons follow through `icon-on-selected-fill`) */
+	--semantic-color-background-fill-selected: var(--ctp-blue);
+	--semantic-color-background-fill-selected-hover: color-mix(in srgb, var(--ctp-blue) 90%, var(--ctp-text));
+	--semantic-color-background-fill-selected-active: color-mix(in srgb, var(--ctp-blue) 80%, var(--ctp-text));
+
+	/* Borders */
+	--semantic-color-border-edge: color-mix(in srgb, var(--ctp-text) 11%, transparent);
+	--semantic-color-border-primary: var(--ctp-overlay0);
+	--semantic-color-border-secondary: var(--ctp-surface1);
+	--semantic-color-border-information: var(--ctp-blue);
+	--semantic-color-border-negative: var(--ctp-red);
+	--semantic-color-border-positive: var(--ctp-green);
+	--semantic-color-border-warning: var(--ctp-yellow);
+
+	/* Focus */
+	--semantic-color-focus-ring: var(--ctp-blue);
+	--semantic-color-focus-ring-negative: var(--ctp-red);
+	--semantic-color-focus-ring-positive: var(--ctp-green);
+	--semantic-color-focus-ring-warning: var(--ctp-yellow);
+	--semantic-color-focus-halo: color-mix(in srgb, var(--ctp-blue) 35%, transparent);
+	--semantic-color-focus-halo-negative: color-mix(in srgb, var(--ctp-red) 35%, transparent);
+
+	/* Icons on a selected fill (a checkbox's tick, a radio's dot): the base colour */
+	--semantic-color-icon-on-selected-fill: var(--ctp-base);
+
+	/* The Earendil mark, in the palette */
+	--semantic-color-logo-earendil: var(--ctp-text);
+	--semantic-color-logo-monochrome: var(--ctp-text);
+	--semantic-color-logo-wordmark: var(--ctp-text);
+	--semantic-color-logo-symbol-1: var(--ctp-blue);
+	--semantic-color-logo-symbol-2: var(--ctp-red);
+	--semantic-color-logo-symbol-3: var(--ctp-yellow);
+	--semantic-color-logo-symbol-4: var(--ctp-teal);
+
+	/* Text */
+	--semantic-color-text-primary: var(--ctp-text);
+	--semantic-color-text-secondary: var(--ctp-subtext0);
+	--semantic-color-text-information: var(--ctp-blue);
+	--semantic-color-text-link: var(--ctp-blue);
+	--semantic-color-text-negative: var(--ctp-red);
+	--semantic-color-text-positive: var(--ctp-green);
+	--semantic-color-text-warning: var(--ctp-yellow);
+	--semantic-color-text-on-inverse-fill: var(--ctp-base);
+	--semantic-color-text-on-media: #ffffff;
+	--semantic-color-text-on-primary-fill: var(--ctp-base);
+	--semantic-color-text-on-secondary-fill: var(--ctp-text);
+	--semantic-color-text-on-secondary-fill-information: var(--ctp-blue);
+	--semantic-color-text-on-secondary-fill-negative: var(--ctp-red);
+	--semantic-color-text-on-secondary-fill-positive: var(--ctp-green);
+	--semantic-color-text-on-secondary-fill-warning: var(--ctp-yellow);
+	--semantic-color-text-message-sender-1: var(--ctp-blue);
+	--semantic-color-text-message-sender-2: var(--ctp-red);
+	--semantic-color-text-message-sender-3: var(--ctp-green);
+	--semantic-color-text-message-sender-4: var(--ctp-mauve);
+	--semantic-color-text-message-sender-5: var(--ctp-teal);
+	--semantic-color-text-message-sender-6: var(--ctp-yellow);
+
+	/* Code, in Catppuccin's syntax colours: mauve keywords, blue functions, green strings, peach numbers, yellow types */
+	--semantic-color-text-code: var(--ctp-text);
+	--semantic-color-text-code-comment: var(--ctp-overlay2);
+	--semantic-color-text-code-function: var(--ctp-blue);
+	--semantic-color-text-code-keyword: var(--ctp-mauve);
+	--semantic-color-text-code-number: var(--ctp-peach);
+	--semantic-color-text-code-punctuation: var(--ctp-overlay2);
+	--semantic-color-text-code-string: var(--ctp-green);
+	--semantic-color-text-code-type: var(--ctp-yellow);
+	--semantic-color-text-code-variable: var(--ctp-text);
+}

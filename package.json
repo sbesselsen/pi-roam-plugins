@@ -1,7 +1,7 @@
 {
 	"name": "pi-roam-plugins",
 	"version": "0.1.0",
-	"description": "Personal Pi Roam plugins: Home tiles, agent progress, quick archive, schedules, usage and VS Code.",
+	"description": "Personal Pi Roam plugins: Catppuccin theme, Home tiles, agent progress, quick archive, schedules, usage and VS Code.",
 	"keywords": [
 		"pi-roam-plugin"
 	],

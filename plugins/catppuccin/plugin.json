@@ -1,0 +1,9 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "sbesselsen.catppuccin",
+	"version": "0.1.0",
+	"title": "Catppuccin theme",
+	"description": "Draw Pi Roam in a Catppuccin flavour: Mocha, Macchiato, Frappé or Latte, from darkest to lightest.",
+	"icon": "auto_awesome",
+	"requires": ["pi.preferences"]
+}
