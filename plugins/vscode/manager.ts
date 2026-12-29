@@ -3,11 +3,11 @@
 // crashed server is stopped on the next start. code-server listens on a free loopback port only; the browser reaches
 // it only through the plugin's authenticated HTTP and WebSocket routes.
 
-import { type ChildProcess, spawn } from "node:child_process";
+import { type ChildProcess, execFile, spawn } from "node:child_process";
 import { randomBytes } from "node:crypto";
 import { once } from "node:events";
 import { constants, createWriteStream } from "node:fs";
-import { access, mkdir, readFile, realpath, rename, rm, stat, writeFile } from "node:fs/promises";
+import { access, mkdir, readdir, readFile, realpath, rename, rm, stat, writeFile } from "node:fs/promises";
 import { createConnection, createServer } from "node:net";
 import { delimiter, dirname, join } from "node:path";
 import type { PiRoamPrincipal, WorkspaceId } from "@earendil-works/pi-roam/v1";
@@ -44,6 +44,12 @@ export type Gateway = {
 	allowed: boolean;
 };
 
+/** How often the running code-server process group's CPU and memory are sampled. */
+const SAMPLE_MS = 2_000;
+
+/** Linux's `USER_HZ`, the unit of the times in `/proc/<pid>/stat`. */
+const CLOCK_TICKS = 100;
+
 /** The status before anything is looked up. */
 export const INITIAL_STATUS: VscodeStatus = {
 	installed: false,
@@ -53,6 +59,8 @@ export const INITIAL_STATUS: VscodeStatus = {
 	version: "",
 	binary: "",
 	running: false,
+	cpuPercent: 0,
+	memoryBytes: 0,
 	error: "",
 };
 
@@ -69,6 +77,8 @@ export class Manager {
 	#stoppingChild: Promise<void> | undefined;
 	#stopping = false;
 	#installing = false;
+	#sampler: ReturnType<typeof setInterval> | undefined;
+	#lastTicks: { readonly ticks: number; readonly at: number } | undefined;
 	#logs: string[] = [];
 	#entries = new Map<string, Entry>();
 	#gateways = new Map<string, Gateway>();
@@ -156,7 +166,7 @@ export class Manager {
 		await this.stopServer();
 		this.#entries.clear();
 		this.#gateways.clear();
-		this.#patch({ running: false });
+		this.#patch({ running: false, cpuPercent: 0, memoryBytes: 0 });
 	}
 
 	/** Stops a child process, killing its group; the exit handler does not report it as a crash. */
@@ -173,7 +183,8 @@ export class Manager {
 			await Promise.race([exited, delay(1_000)]);
 		}
 		await rm(this.#pidFile(), { force: true }).catch(() => {});
-		this.#patch({ running: false });
+		this.#stopSampling();
+		this.#patch({ running: false, cpuPercent: 0, memoryBytes: 0 });
 	}
 
 	/** A one-time entry token for `target`, bound to `principal` and `workspace`. */
@@ -452,7 +463,8 @@ export class Manager {
 			if (this.#child === child) {
 				this.#child = undefined;
 				this.#port = undefined;
-				this.#patch({ running: false, error: error.message });
+				this.#stopSampling();
+				this.#patch({ running: false, cpuPercent: 0, memoryBytes: 0, error: error.message });
 			}
 		});
 		child.once("exit", (code, signal) => {
@@ -463,15 +475,66 @@ export class Manager {
 			// A crashed parent can leave its extension host and helpers behind; clean up its group.
 			killTree(child, "SIGKILL");
 			const tail = this.#logs.slice(-6).join(" ");
+			this.#stopSampling();
 			this.#patch({
 				running: false,
+				cpuPercent: 0,
+				memoryBytes: 0,
 				error: this.#stopping ? "" : `code-server stopped (${code ?? signal ?? "?"}). ${tail}`.trim(),
 			});
 		});
 		await writeFile(this.#pidFile(), `${child.pid ?? ""}\n`).catch(() => {});
 		await waitListening(port, child, () => this.#logs.slice(-8).join("\n"));
-		this.#patch({ running: true, error: "" });
+		this.#patch({ running: true, cpuPercent: 0, memoryBytes: 0, error: "" });
+		this.#startSampling();
 		return port;
+	}
+
+	/** Samples the running child's process group for CPU and memory every `SAMPLE_MS`. */
+	#startSampling(): void {
+		this.#stopSampling();
+		const pid = this.#child?.pid;
+		if (pid === undefined) return;
+		this.#lastTicks = undefined;
+		void this.#sample(pid);
+		this.#sampler = setInterval(() => void this.#sample(pid), SAMPLE_MS);
+		this.#sampler.unref?.();
+	}
+
+	#stopSampling(): void {
+		if (this.#sampler !== undefined) {
+			clearInterval(this.#sampler);
+			this.#sampler = undefined;
+		}
+		this.#lastTicks = undefined;
+	}
+
+	async #sample(pid: number): Promise<void> {
+		if (this.#child?.pid !== pid) return;
+		const usage = await processGroupUsage(pid);
+		if (this.#child?.pid !== pid || !this.#status.running) return;
+		if (usage === undefined) {
+			this.#patch({ cpuPercent: 0, memoryBytes: 0 });
+			return;
+		}
+		const now = Date.now();
+		let cpuPercent = this.#status.cpuPercent;
+		if (usage.ticks !== undefined) {
+			const last = this.#lastTicks;
+			this.#lastTicks = { ticks: usage.ticks, at: now };
+			if (last !== undefined && now > last.at) {
+				const seconds = (now - last.at) / 1000;
+				const delta = Math.max(0, usage.ticks - last.ticks);
+				cpuPercent = round1((delta / CLOCK_TICKS / seconds) * 100);
+			} else {
+				cpuPercent = 0;
+			}
+		} else if (usage.cpuPercent !== undefined) {
+			cpuPercent = round1(usage.cpuPercent);
+		}
+		if (this.#status.cpuPercent !== cpuPercent || this.#status.memoryBytes !== usage.memoryBytes) {
+			this.#patch({ cpuPercent, memoryBytes: usage.memoryBytes });
+		}
 	}
 
 	#pushLog(text: string): void {
@@ -487,6 +550,63 @@ export class Manager {
 		for (const [token, entry] of this.#entries) if (entry.expiresAt < now) this.#entries.delete(token);
 		for (const [id, gateway] of this.#gateways) if (now - gateway.lastUsedAt > GATEWAY_MS) this.#gateways.delete(id);
 	}
+}
+
+/** Rounds a percentage to one decimal for the status. */
+function round1(value: number): number {
+	return Math.round(value * 10) / 10;
+}
+
+/**
+ * CPU and memory of the process group `pgid` (the detached code-server and every helper it started). On Linux it reads
+ * `/proc` and answers counted CPU ticks (`ticks`) for the caller to difference; elsewhere POSIX `ps` answers `%cpu`
+ * directly. `undefined` when the platform gives no way to read it.
+ */
+export async function processGroupUsage(
+	pgid: number,
+): Promise<{ readonly ticks?: number; readonly cpuPercent?: number; readonly memoryBytes: number } | undefined> {
+	if (process.platform === "linux") {
+		let entries: string[];
+		try {
+			entries = await readdir("/proc");
+		} catch {
+			return undefined;
+		}
+		let ticks = 0;
+		let memoryBytes = 0;
+		let found = false;
+		for (const entry of entries) {
+			if (!/^\d+$/.test(entry)) continue;
+			const stat = await readFile(`/proc/${entry}/stat`, "utf8").catch(() => undefined);
+			if (stat === undefined) continue;
+			const close = stat.lastIndexOf(")");
+			if (close < 0 || stat.slice(close + 1, close + 2) !== " ") continue;
+			const fields = stat.slice(close + 2).split(" ");
+			// After the command: state, ppid, pgrp, …, utime (14th field, index 11 here), stime (15th, index 12).
+			if (Number(fields[2]) !== pgid) continue;
+			found = true;
+			ticks += Number(fields[11] ?? 0) + Number(fields[12] ?? 0);
+			const status = await readFile(`/proc/${entry}/status`, "utf8").catch(() => "");
+			const rss = /^VmRSS:\s+(\d+)\s+kB$/m.exec(status);
+			if (rss !== null) memoryBytes += Number(rss[1]) * 1024;
+		}
+		return found ? { ticks, memoryBytes } : { ticks: 0, memoryBytes: 0 };
+	}
+	if (process.platform === "win32") return undefined;
+	const output = await new Promise<string>((resolve) => {
+		execFile("ps", ["-o", "%cpu=,rss=", "-g", String(pgid)], { windowsHide: true }, (error, stdout) => {
+			resolve(error === null ? stdout : "");
+		});
+	});
+	let cpuPercent = 0;
+	let memoryBytes = 0;
+	for (const line of output.split(/\r?\n/)) {
+		const match = /^\s*([\d.]+)\s+(\d+)\s*$/.exec(line);
+		if (match === null) continue;
+		cpuPercent += Number(match[1]);
+		memoryBytes += Number(match[2]) * 1024;
+	}
+	return { cpuPercent, memoryBytes };
 }
 
 /** Signals the code-server process (and on POSIX its own process group: its extension host and helpers). */

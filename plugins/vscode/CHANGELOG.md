@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.2.0]
+
+- The VS Code server box at the bottom of the coding rail's sidebar: whether code-server is running, the CPU and memory
+  its process group uses, and Start, Stop, Restart and Install buttons. The usage plugin's foot draws it.
+- `VscodeStatus` now carries `cpuPercent` and `memoryBytes`, sampled every two seconds while code-server runs.
+
 ## [0.1.0]
 
 - The VS Code app: folder picker and recents, embedded code-server behind Pi Roam's routes and roles, no external port.

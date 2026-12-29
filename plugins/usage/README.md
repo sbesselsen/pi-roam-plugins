@@ -13,6 +13,8 @@ A live counter of today's model spend in the sidebar, summed across every sessio
 - **OpenRouter credit**: a separate small box showing the remaining account credit from OpenRouter's official
   `/credits` route, read through the configured `openrouter` MCP server's `execute` tool once a minute
   (`total_credits - total_usage`).
+- **The VS Code server box**: the same foot draws the VS Code plugin's `VscodeRailBox` above its buttons when that
+  plugin is on, so its server status, CPU/memory and Start/Stop/Restart controls sit at the bottom of the sidebar too.
 - The day is the local calendar day of the Pi's machine; the row re-holds at the reader's midnight.
 
 Owners only: anyone else gets no counters (the server refuses the objects).

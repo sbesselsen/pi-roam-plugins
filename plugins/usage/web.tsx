@@ -20,6 +20,7 @@ import {
 } from "@earendil-works/pi-roam/v1/web";
 import { type RailFootModel, RailFootView } from "@earendil-works/pi-roam/v1/web/coding";
 import { type ComponentType, type ReactNode, useEffect, useState } from "react";
+import { VscodeRailBox } from "../vscode/contract.web.ts";
 import { type Costs, type DayKey, OpenRouterCredit, TodayUsage } from "./contract.ts";
 import { dayKey, msUntilNextDay } from "./day.ts";
 import { costFigure, messages } from "./messages.ts";
@@ -94,6 +95,7 @@ function UsageRailFoot({ model }: { readonly model: RailFootModel }) {
 	return (
 		<div className={styles.foot} data-coding-rail-foot="" data-compact={compact ? "" : undefined}>
 			{compact ? null : <CombinedUsage />}
+			{compact ? null : <VscodeRailBox />}
 			<div className={styles.footButtons}>
 				{compact ? null : mark}
 				{compact ? inboxButton : null}

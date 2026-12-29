@@ -1,7 +1,7 @@
 {
 	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
 	"name": "sbesselsen.vscode",
-	"version": "0.1.0",
+	"version": "0.2.0",
 	"title": "VS Code",
 	"icon": "code",
 	"description": "A browser-based VS Code server on This device, behind Pi Roam's sign-in and roles, with no external port."

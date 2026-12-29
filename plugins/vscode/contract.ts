@@ -8,6 +8,7 @@ import {
 	type IdOf,
 	int,
 	method,
+	num,
 	obj,
 	opt,
 	Server,
@@ -38,6 +39,10 @@ export const VscodeStatusSchema = obj({
 	/** The code-server program found or installed (`""` when none). */
 	binary: str({ max: 4096 }),
 	running: bool(),
+	/** CPU the code-server process group uses right now, in percent of one core (summed over its processes). */
+	cpuPercent: num({ min: 0 }),
+	/** Resident memory of the code-server process group, in bytes. */
+	memoryBytes: int({ min: 0 }),
 	error: str({ max: 2000 }),
 });
 /** See `VscodeStatusSchema`. */

@@ -79,3 +79,63 @@
 	text-align: left;
 	text-decoration: underline;
 }
+
+.railBox {
+	box-sizing: border-box;
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	font: var(--semantic-typography-ui-secondary, inherit);
+	inline-size: 100%;
+	min-inline-size: 0;
+	padding: 2px 4px;
+}
+
+.railHead {
+	align-items: center;
+	display: flex;
+	gap: 6px;
+	min-inline-size: 0;
+}
+
+.railDot {
+	background: var(--semantic-color-icon-secondary, #8a8a8a);
+	block-size: 8px;
+	border-radius: 50%;
+	flex: none;
+	inline-size: 8px;
+}
+
+.railDot[data-state="running"] {
+	background: var(--semantic-color-icon-positive, #2ea043);
+}
+
+.railDot[data-state="installing"] {
+	background: var(--semantic-color-icon-information, #2f6fed);
+}
+
+.railName {
+	flex: 1;
+	min-inline-size: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.railActions {
+	align-items: center;
+	display: inline-flex;
+	flex: none;
+	gap: 2px;
+}
+
+.railDetail {
+	color: var(--semantic-color-text-secondary, inherit);
+	display: flex;
+	font-size: 0.85em;
+	gap: 6px;
+	justify-content: space-between;
+	min-inline-size: 0;
+	padding-inline-start: 14px;
+	white-space: nowrap;
+}
