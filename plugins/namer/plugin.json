@@ -1,0 +1,9 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "sbesselsen.namer",
+	"version": "0.1.0",
+	"title": "Session namer",
+	"icon": "edit",
+	"description": "Names a session automatically from its first message with a short, model-written title.",
+	"requires": ["pi.harness", "pi.sessions"]
+}
