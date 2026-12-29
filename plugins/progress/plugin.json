@@ -1,0 +1,9 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "sbesselsen.progress",
+	"version": "0.1.0",
+	"title": "Agent progress",
+	"icon": "task_alt",
+	"description": "A live numbered progress list of what a session's agent is considering, planning, working on and has finished, shown beside the chat.",
+	"requires": ["pi.coding", "pi.harness", "pi.sessions"]
+}

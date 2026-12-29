@@ -1,7 +1,7 @@
 {
 	"name": "pi-roam-plugins",
 	"version": "0.1.0",
-	"description": "Personal Pi Roam plugins: Home tiles, quick archive, schedules and usage.",
+	"description": "Personal Pi Roam plugins: Home tiles, agent progress, quick archive, schedules and usage.",
 	"keywords": [
 		"pi-roam-plugin"
 	],

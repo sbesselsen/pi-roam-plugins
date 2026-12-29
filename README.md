@@ -6,6 +6,7 @@ Sebastiaan's personal Pi Roam plugins, kept together in one repository: a Pi Roa
 | Plugin | What it does |
 | --- | --- |
 | [`plugins/home-tiles/`](plugins/home-tiles/) | Put any Pi app on the Home screen as a tile. |
+| [`plugins/progress/`](plugins/progress/) | A live numbered progress widget beside the chat for the session's agent. |
 | [`plugins/quick-archive/`](plugins/quick-archive/) | Archive a session in one click from its sidebar row. |
 | [`plugins/schedule/`](plugins/schedule/) | On a schedule, start a fresh session that does something. |
 | [`plugins/usage/`](plugins/usage/) | A live counter of today's model spend in the sidebar. |

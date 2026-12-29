@@ -1,0 +1,149 @@
+/* The progress widget in the coding sidebar: a small card of numbered actions, themed with Pi Roam's tokens. */
+
+.widget {
+	display: flex;
+	flex-direction: column;
+	gap: var(--semantic-dimension-space-gap-x-small, 4px);
+	min-inline-size: 0;
+}
+
+.title {
+	margin: 0;
+	color: var(--semantic-color-text-secondary);
+}
+
+.panel {
+	padding: 6px 8px;
+	border: var(--semantic-dimension-border-width-small, 1px) solid
+		var(--semantic-color-border-secondary, rgba(127, 127, 127, 0.25));
+	border-radius: var(--semantic-dimension-radius-medium, 8px);
+	background: var(--semantic-color-background-fill-secondary, transparent);
+}
+
+.list {
+	display: flex;
+	flex-direction: column;
+	gap: var(--semantic-dimension-space-gap-x-small, 4px);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.row {
+	display: grid;
+	grid-template-columns: auto 16px minmax(0, 1fr);
+	align-items: start;
+	column-gap: 6px;
+	color: var(--semantic-color-text-primary, inherit);
+	font: var(--semantic-typography-ui-secondary, inherit);
+}
+
+.number {
+	min-inline-size: 1.6em;
+	padding-block-start: 1px;
+	color: var(--semantic-color-text-secondary);
+	font-size: 0.9em;
+	font-variant-numeric: tabular-nums;
+	font-weight: 600;
+	text-align: end;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	inline-size: 16px;
+	block-size: 16px;
+	margin-block-start: 1px;
+	color: var(--semantic-color-icon-secondary);
+}
+
+.icon svg {
+	display: block;
+	inline-size: 100%;
+	block-size: 100%;
+}
+
+.body {
+	display: flex;
+	flex-direction: column;
+	gap: 1px;
+	min-inline-size: 0;
+}
+
+.text {
+	overflow-wrap: anywhere;
+}
+
+.noteRow {
+	display: flex;
+	align-items: flex-start;
+	gap: 4px;
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-tertiary, var(--semantic-typography-ui-secondary, inherit));
+}
+
+.arrow {
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	block-size: 1lh;
+	color: var(--semantic-color-icon-secondary);
+}
+
+.arrow svg {
+	display: block;
+	inline-size: 14px;
+	block-size: 14px;
+}
+
+.note {
+	overflow-wrap: anywhere;
+}
+
+.row[data-progress-status="in_progress"] .icon {
+	color: var(--semantic-color-icon-information, var(--semantic-color-icon-primary, currentColor));
+}
+
+.row[data-progress-status="done"] .text {
+	color: var(--semantic-color-text-secondary);
+}
+
+.row[data-progress-status="done"] .icon {
+	color: var(--semantic-color-icon-positive, var(--semantic-color-icon-primary, currentColor));
+}
+
+.row[data-progress-status="failed"] .icon {
+	color: var(--semantic-color-icon-negative, var(--semantic-color-text-negative, currentColor));
+}
+
+.row[data-progress-status="failed"] .note {
+	color: var(--semantic-color-text-negative, var(--semantic-color-text-secondary));
+}
+
+.spin {
+	animation: progress-spin 1.4s linear infinite;
+}
+
+@keyframes progress-spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.spin {
+		animation: none;
+	}
+}
+
+.pane {
+	padding: var(--semantic-dimension-space-padding-medium, 12px);
+}
+
+.empty {
+	margin: 0;
+	padding: var(--semantic-dimension-space-padding-medium, 12px);
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-secondary, inherit);
+}
