@@ -1,0 +1,8 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "sbesselsen.schedule",
+	"version": "0.1.0",
+	"title": "Schedules",
+	"icon": "calendar_month",
+	"description": "On a schedule, start a fresh session that does something: after 15 minutes, or every Monday at 20:00."
+}

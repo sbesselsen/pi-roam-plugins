@@ -1,0 +1,24 @@
+/* The quick archive plugin's few styles: the slot a row's archive button is portalled into (shown with the row's other
+ * hover actions by the rail's own rules), and the refusal line under a row. Elanor's tokens only. */
+
+.slot {
+	display: inline-flex;
+	align-items: center;
+}
+
+.slot:empty {
+	display: none;
+}
+
+.rowError {
+	position: absolute;
+	z-index: 10;
+	inset-block-start: calc(100% + 2px);
+	inset-inline-end: var(--semantic-dimension-space-padding-small, 8px);
+	max-inline-size: 16rem;
+	border: var(--semantic-dimension-border-width-small, 1px) solid
+		var(--semantic-color-border-secondary, rgba(127, 127, 127, 0.25));
+	border-radius: var(--semantic-dimension-radius-small, 6px);
+	background: var(--semantic-color-background-surface, white);
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}

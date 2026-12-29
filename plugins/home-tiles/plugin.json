@@ -1,0 +1,8 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "sbesselsen.home-tiles",
+	"version": "0.1.0",
+	"title": "Home tiles",
+	"description": "Put any Pi app on the Home screen as a tile: pick the apps in your settings and each opens with one click.",
+	"requires": ["pi.home", "pi.preferences"]
+}

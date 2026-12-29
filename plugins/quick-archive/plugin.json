@@ -1,0 +1,7 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "sbesselsen.quick-archive",
+	"version": "0.1.0",
+	"title": "Quick archive",
+	"description": "Archive a session in one click from its sidebar row."
+}
