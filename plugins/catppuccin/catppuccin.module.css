@@ -177,9 +177,10 @@
 	--semantic-color-background-fill-ghost-negative: transparent;
 	--semantic-color-background-fill-ghost-negative-hover: color-mix(in srgb, var(--ctp-red) 8%, transparent);
 	--semantic-color-background-fill-ghost-negative-active: color-mix(in srgb, var(--ctp-red) 16%, transparent);
+	/* Neutral is lavender here: every hover, press and selected row (the rail's row, the settings' item) takes the tint */
 	--semantic-color-background-fill-ghost-neutral: transparent;
-	--semantic-color-background-fill-ghost-neutral-hover: color-mix(in srgb, var(--ctp-text) 8%, transparent);
-	--semantic-color-background-fill-ghost-neutral-active: color-mix(in srgb, var(--ctp-text) 16%, transparent);
+	--semantic-color-background-fill-ghost-neutral-hover: color-mix(in srgb, var(--ctp-lavender) 11%, transparent);
+	--semantic-color-background-fill-ghost-neutral-active: color-mix(in srgb, var(--ctp-lavender) 22%, transparent);
 	--semantic-color-background-fill-ghost-positive: transparent;
 	--semantic-color-background-fill-ghost-positive-hover: color-mix(in srgb, var(--ctp-green) 8%, transparent);
 	--semantic-color-background-fill-ghost-positive-active: color-mix(in srgb, var(--ctp-green) 16%, transparent);
@@ -223,10 +224,10 @@
 	--semantic-color-background-fill-primary-warning-hover: color-mix(in srgb, var(--ctp-yellow) 90%, var(--ctp-text));
 	--semantic-color-background-fill-primary-warning-active: color-mix(in srgb, var(--ctp-yellow) 80%, var(--ctp-text));
 
-	/* Secondary fills: the surface greys, and an accent's tint on them */
-	--semantic-color-background-fill-secondary: var(--ctp-surface0);
-	--semantic-color-background-fill-secondary-hover: var(--ctp-surface1);
-	--semantic-color-background-fill-secondary-active: var(--ctp-surface2);
+	/* Secondary fills: the surface greys, lifted toward lavender so bubbles, inputs and secondary buttons carry colour */
+	--semantic-color-background-fill-secondary: color-mix(in srgb, var(--ctp-lavender) 8%, var(--ctp-surface0));
+	--semantic-color-background-fill-secondary-hover: color-mix(in srgb, var(--ctp-lavender) 10%, var(--ctp-surface1));
+	--semantic-color-background-fill-secondary-active: color-mix(in srgb, var(--ctp-lavender) 12%, var(--ctp-surface2));
 	--semantic-color-background-fill-secondary-information: color-mix(in srgb, var(--ctp-blue) 14%, var(--ctp-surface0));
 	--semantic-color-background-fill-secondary-information-hover: color-mix(
 		in srgb,
@@ -272,15 +273,16 @@
 		var(--ctp-surface0)
 	);
 
-	/* The selected fill: the accent, with the base colour on it (the icons follow through `icon-on-selected-fill`) */
-	--semantic-color-background-fill-selected: var(--ctp-blue);
-	--semantic-color-background-fill-selected-hover: color-mix(in srgb, var(--ctp-blue) 90%, var(--ctp-text));
-	--semantic-color-background-fill-selected-active: color-mix(in srgb, var(--ctp-blue) 80%, var(--ctp-text));
+	/* The selected fill: lavender (active tabs, ticks, switches), with the base colour on it (the icons follow through
+	 * `icon-on-selected-fill`) */
+	--semantic-color-background-fill-selected: var(--ctp-lavender);
+	--semantic-color-background-fill-selected-hover: color-mix(in srgb, var(--ctp-lavender) 88%, var(--ctp-text));
+	--semantic-color-background-fill-selected-active: color-mix(in srgb, var(--ctp-lavender) 78%, var(--ctp-text));
 
-	/* Borders */
-	--semantic-color-border-edge: color-mix(in srgb, var(--ctp-text) 11%, transparent);
+	/* Borders: the hairlines carry a lavender cast, the controls' outlines stay grey */
+	--semantic-color-border-edge: color-mix(in srgb, var(--ctp-lavender) 16%, transparent);
 	--semantic-color-border-primary: var(--ctp-overlay0);
-	--semantic-color-border-secondary: var(--ctp-surface1);
+	--semantic-color-border-secondary: color-mix(in srgb, var(--ctp-lavender) 18%, var(--ctp-surface1));
 	--semantic-color-border-information: var(--ctp-blue);
 	--semantic-color-border-negative: var(--ctp-red);
 	--semantic-color-border-positive: var(--ctp-green);
@@ -294,7 +296,8 @@
 	--semantic-color-focus-halo: color-mix(in srgb, var(--ctp-blue) 35%, transparent);
 	--semantic-color-focus-halo-negative: color-mix(in srgb, var(--ctp-red) 35%, transparent);
 
-	/* Icons on a selected fill (a checkbox's tick, a radio's dot): the base colour */
+	/* Icons: secondary icons (toolbars, rails, message actions) take sapphire; the base colour sits on selected fills */
+	--semantic-color-icon-secondary: var(--ctp-sapphire);
 	--semantic-color-icon-on-selected-fill: var(--ctp-base);
 
 	/* The Earendil mark, in the palette */
@@ -339,4 +342,41 @@
 	--semantic-color-text-code-string: var(--ctp-green);
 	--semantic-color-text-code-type: var(--ctp-yellow);
 	--semantic-color-text-code-variable: var(--ctp-text);
+
+	/* Scrollbars in the palette's surface greys */
+	scrollbar-color: var(--ctp-surface2) transparent;
+}
+
+/* The reader's own words: a lavender-tinted bubble (the bubble reads the secondary fill, which inherits into it) */
+:root[data-catppuccin] [data-transcript-user="own"] {
+	--semantic-color-background-fill-secondary: color-mix(in srgb, var(--ctp-lavender) 24%, var(--ctp-surface0));
+	--semantic-color-background-fill-secondary-hover: color-mix(in srgb, var(--ctp-lavender) 28%, var(--ctp-surface1));
+	--semantic-color-background-fill-secondary-active: color-mix(in srgb, var(--ctp-lavender) 32%, var(--ctp-surface2));
+}
+
+/* Selected text in the palette's lavender */
+:root[data-catppuccin] ::selection {
+	background-color: color-mix(in srgb, var(--ctp-lavender) 38%, transparent);
+}
+
+/* The current session's row in the coding rail: a lavender edge beside its lavender tint */
+:root[data-catppuccin] [data-coding-rail] :has(> [data-coding-row][aria-current="page"]) {
+	box-shadow: inset 2px 0 0 0 var(--ctp-lavender);
+}
+
+/* The window's top bar keeps its hairline, now in Catppuccin's dawn: mauve through peach and green to blue */
+:root[data-catppuccin] header[data-title-bar] {
+	border-image: linear-gradient(
+			90deg,
+			var(--ctp-mauve),
+			var(--ctp-pink),
+			var(--ctp-peach),
+			var(--ctp-yellow),
+			var(--ctp-green),
+			var(--ctp-teal),
+			var(--ctp-sky),
+			var(--ctp-blue),
+			var(--ctp-lavender)
+		)
+		1;
 }

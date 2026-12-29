@@ -32,13 +32,16 @@ function rule(css: string, selector: string): string {
 	return css.slice(open + 1, close);
 }
 
-/** The root colour tokens of a tokens stylesheet: every `--semantic-color-*` whose value is not another token's. */
-function rootColourTokens(css: string): Set<string> {
+/** Every colour token of a tokens stylesheet: each `--semantic-color-*`, and whether it is a root (its value is
+ * not another token's: the tokens the theme must re-value) or derived. */
+function colourTokens(css: string): { readonly all: Set<string>; readonly roots: Set<string> } {
+	const all = new Set<string>();
 	const roots = new Set<string>();
 	for (const match of css.matchAll(/(--semantic-color-[a-z0-9-]+):\s*([^;]+);/g)) {
+		all.add(match[1]!);
 		if (!match[2]!.trim().startsWith("var(--semantic-color-")) roots.add(match[1]!);
 	}
-	return roots;
+	return { all, roots };
 }
 
 /** The `--ctp-*` colours of one flavour's block, keyed by palette role. */
@@ -92,11 +95,11 @@ it("keeps the stylesheet's palette blocks in step with the flavours", async () =
 it("re-values every root colour token of Pi Roam's tokens, and only tokens it knows", async () => {
 	const css = await readFile(CSS, "utf8");
 	const mapping = declarations(rule(css, ":root:root[data-catppuccin]"));
-	const known = rootColourTokens(await readFile(TOKENS, "utf8"));
-	assert.ok(known.size > 100, "the tokens stylesheet was read");
+	const { all, roots } = colourTokens(await readFile(TOKENS, "utf8"));
+	assert.ok(roots.size > 100, "the tokens stylesheet was read");
 	const mapped = [...mapping.keys()].filter((name) => name.startsWith("--semantic-color-"));
-	const missing = [...known].filter((name) => !mapping.has(name));
-	const unknown = mapped.filter((name) => !known.has(name));
+	const missing = [...roots].filter((name) => !mapping.has(name));
+	const unknown = mapped.filter((name) => !all.has(name));
 	assert.deepEqual(missing, [], "every root colour token is re-valued");
 	assert.deepEqual(unknown, [], "the mapping names only tokens Pi Roam has");
 	// Every value is a palette colour, a mix of one, `transparent` or the fixed white of text over media.
@@ -113,6 +116,24 @@ it("re-values every root colour token of Pi Roam's tokens, and only tokens it kn
 	for (const match of [...mapping.values()].join(" ").matchAll(/--ctp-([a-z0-9]+)/g)) {
 		assert.ok(roles.has(match[1]!), `--ctp-${match[1]} is a palette role`);
 	}
+});
+
+it("carries the flavour's accents: lavender selection and hovers, sapphire secondary icons", async () => {
+	const css = await readFile(CSS, "utf8");
+	const mapping = declarations(rule(css, ":root:root[data-catppuccin]"));
+	assert.equal(mapping.get("--semantic-color-background-fill-selected"), "var(--ctp-lavender)");
+	assert.match(mapping.get("--semantic-color-background-fill-ghost-neutral-hover") ?? "", /var\(--ctp-lavender\)/);
+	assert.match(mapping.get("--semantic-color-background-fill-ghost-neutral-active") ?? "", /var\(--ctp-lavender\)/);
+	assert.match(mapping.get("--semantic-color-background-fill-secondary") ?? "", /var\(--ctp-lavender\)/);
+	assert.match(mapping.get("--semantic-color-border-secondary") ?? "", /var\(--ctp-lavender\)/);
+	assert.equal(mapping.get("--semantic-color-icon-secondary"), "var(--ctp-sapphire)");
+	// The accent rules outside the tokens: the reader's own bubble, the current rail row, the dawn under the top bar.
+	assert.match(css, /:root\[data-catppuccin\] \[data-transcript-user="own"\]/);
+	assert.match(
+		css,
+		/:root\[data-catppuccin\] \[data-coding-rail\] :has\(> \[data-coding-row\]\[aria-current="page"\]\)/,
+	);
+	assert.match(css, /:root\[data-catppuccin\] header\[data-title-bar\] \{\s*border-image: linear-gradient\(/);
 });
 
 it("offers Off and the four flavours, darkest to lightest, with Mocha the default", () => {
