@@ -2,7 +2,9 @@
 
 ## [0.2.0]
 
-- The rail foot also draws the VS Code plugin's server box (`VscodeRailBox`) above its buttons when that plugin is on.
+- Today's row is now a `CodingRailSections` body group at the bottom of the sidebar (after Archive). The plugin no
+  longer replaces `RailFootView`; the built-in foot buttons are the base's own again, and other plugins can put their
+  own rail sections next to it.
 
 ## [0.1.0]
 

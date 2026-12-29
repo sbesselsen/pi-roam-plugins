@@ -9,8 +9,7 @@
 	"type": "module",
 	"repository": "github:sbesselsen/pi-roam-plugins",
 	"exports": {
-		"./plugins/*/contract.ts": "./plugins/*/contract.ts",
-		"./plugins/*/contract.web.ts": "./plugins/*/contract.web.ts"
+		"./plugins/*/contract.ts": "./plugins/*/contract.ts"
 	},
 	"engines": {
 		"node": ">=26.15.1"

@@ -88,7 +88,7 @@
 	font: var(--semantic-typography-ui-secondary, inherit);
 	inline-size: 100%;
 	min-inline-size: 0;
-	padding: 2px 4px;
+	padding: 4px var(--rail-row-end, 8px) 4px var(--rail-row-start, 8px);
 }
 
 .railHead {

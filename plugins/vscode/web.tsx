@@ -1,11 +1,12 @@
-// The page facet: the VS Code app, the agents' show tool's transcript card, the Home tile and the plugin's texts.
+// The page facet: the VS Code app, the agents' show tool's transcript card, the Home tile, the sidebar's server box
+// and the plugin's texts.
 
 import { defineFacet, Translations } from "@earendil-works/pi-roam/v1";
-import { appView, CodeIcon, Components, componentOf } from "@earendil-works/pi-roam/v1/web";
+import { appView, CodeIcon } from "@earendil-works/pi-roam/v1/web";
+import { CodingRailSections } from "@earendil-works/pi-roam/v1/web/coding";
 import { homePart } from "@earendil-works/pi-roam/v1/web/home";
 import { toolCard } from "@earendil-works/pi-roam/v1/web/transcript";
 import { SHOW_TOOL, VscodeApp } from "./contract.ts";
-import { VscodeRailBox } from "./contract.web.ts";
 import { VscodeTile } from "./home-tile.tsx";
 import { messages } from "./messages.ts";
 import { vscodePlugin } from "./plugin.ts";
@@ -29,6 +30,8 @@ export default defineFacet((_host, self) => {
 		item: ({ call }) => <VscodeCard call={call} />,
 	});
 	homePart(self, { slot: "tile", part: vscodePlugin.id("tile"), component: VscodeTile });
-	self.contribute(Components, [componentOf(VscodeRailBox, VscodeRailBoxView)]);
+	self.contribute(CodingRailSections, [
+		{ slot: "body", part: vscodePlugin.id("rail-box"), order: 92, component: VscodeRailBoxView },
+	]);
 	self.contribute(Translations, messages.translations);
 });

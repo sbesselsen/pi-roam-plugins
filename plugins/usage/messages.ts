@@ -37,13 +37,6 @@ export const messages = usagePlugin.messages({
 		sessions: (count: number) => (count === 1 ? "1 session" : `${formatNumber(count)} sessions`),
 		loading: "–",
 		credit: "Credit",
-		settings: "Settings",
-		home: "Home",
-		showContent: "Show content",
-		showAllThings: "Show all things",
-		hideThings: "Hide things",
-		expandRail: "Expand sidebar",
-		collapseRail: "Collapse sidebar",
 	},
 	de: {
 		today: "Heute",
@@ -61,13 +54,6 @@ export const messages = usagePlugin.messages({
 		sessions: (count: number) => (count === 1 ? "1 Sitzung" : `${formatNumber(count)} Sitzungen`),
 		loading: "–",
 		credit: "Guthaben",
-		settings: "Einstellungen",
-		home: "Start",
-		showContent: "Inhalte zeigen",
-		showAllThings: "Alle Dinge zeigen",
-		hideThings: "Dinge ausblenden",
-		expandRail: "Seitenleiste ausklappen",
-		collapseRail: "Seitenleiste einklappen",
 	},
 });
 

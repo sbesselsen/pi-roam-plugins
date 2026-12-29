@@ -18,9 +18,9 @@ A browser-based VS Code server on This device, behind Pi Roam's sign-in, roles a
 - **The agents' `show` tool and its chat card**: the agent gives a **Open in VS Code** button in the chat; pressing it
   opens the app in a new tab at a folder, a file at a line, or a diff of two files. Nothing opens in the session's
   sidebar.
-- **The VS Code server box at the bottom of the sidebar** (the coding rail's foot, drawn by the usage plugin's foot):
-  whether code-server is running, stopped, installing or not installed yet, the CPU and memory its process group is
-  using, and **Start**, **Stop**, **Restart** (or **Install** when no code-server is found) buttons.
+- **The VS Code server box at the bottom of the sidebar**: a `CodingRailSections` group after Archive in the coding
+  rail, showing whether code-server is running, stopped, installing or not installed yet, the CPU and memory its
+  process group is using, and **Start**, **Stop**, **Restart** (or **Install** when no code-server is found) buttons.
 
 ## Rules
 

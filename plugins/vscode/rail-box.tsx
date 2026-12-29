@@ -1,28 +1,24 @@
-// The VS Code server box at the bottom of the coding rail's sidebar: whether code-server is running, the CPU and
-// memory its process group uses, and Start, Stop, Restart and Install. It reads `Vscode` at Pi (the Global place,
-// where Use on This device is checked) and draws nothing while loading or without access.
+// The VS Code server box at the bottom of the coding rail's sidebar (a `CodingRailSections` body group after Archive):
+// whether code-server is running, the CPU and memory its process group uses, and Start, Stop, Restart and Install. It
+// reads `Vscode` at the place the rail is drawn from (`root`) and draws nothing while loading or without access.
 
 import { IconButton, Tooltip } from "@earendil-works/elanor-react";
-import { formatBytes, PI_WORKSPACE } from "@earendil-works/pi-roam/v1";
-import { RestartAltIcon, useAction, useHeld, useMessages, useWorkspace } from "@earendil-works/pi-roam/v1/web";
+import { formatBytes, type WorkspaceId } from "@earendil-works/pi-roam/v1";
+import { RestartAltIcon, useAction, useHeld, useMessages } from "@earendil-works/pi-roam/v1/web";
 import type { ReactNode } from "react";
 import { Vscode } from "./contract.ts";
 import { messages } from "./messages.ts";
 import styles from "./vscode.module.css";
 
-/** What the box reads of Pi: its own workspace, where the `Vscode` object is admitted. */
-const INFO = ["info"] as const;
 /** What it reads of `Vscode`. */
 const READ = ["status", "machine"] as const;
 
 type RailState = "running" | "stopped" | "installing" | "not-installed";
 
-/** The VS Code server box (see the file's head). */
-export function VscodeRailBoxView() {
+/** The VS Code server box (see the file's head); `root` is the place the rail is drawn from. */
+export function VscodeRailBoxView({ root }: { readonly root: WorkspaceId }) {
 	const { t } = useMessages(messages);
-	const pi = useWorkspace(PI_WORKSPACE, INFO);
-	const workspace = pi.kind === "ready" ? pi.held.data.info.workspace : undefined;
-	const hold = useHeld(Vscode, workspace === undefined ? undefined : { workspace }, READ);
+	const hold = useHeld(Vscode, { workspace: root }, READ);
 	const action = useAction(hold.kind === "ready" ? hold.held : undefined);
 	if (hold.kind !== "ready") return null;
 	const { status } = hold.held.data;
