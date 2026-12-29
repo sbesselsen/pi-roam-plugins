@@ -1,0 +1,31 @@
+// The page facet: the VS Code app, the agents' show tool's transcript card, the Home tile and the plugin's texts.
+
+import { defineFacet, Translations } from "@earendil-works/pi-roam/v1";
+import { appView, CodeIcon } from "@earendil-works/pi-roam/v1/web";
+import { homePart } from "@earendil-works/pi-roam/v1/web/home";
+import { toolCard } from "@earendil-works/pi-roam/v1/web/transcript";
+import { SHOW_TOOL, VscodeApp } from "./contract.ts";
+import { VscodeTile } from "./home-tile.tsx";
+import { messages } from "./messages.ts";
+import { vscodePlugin } from "./plugin.ts";
+import { VscodeCard } from "./tool-card.tsx";
+import { VscodeAppView } from "./vscode-app.tsx";
+import { vscodeAppRoute } from "./vscode-route.ts";
+
+export default defineFacet((_host, self) => {
+	appView(self, {
+		id: VscodeApp,
+		title: messages.message("appTitle"),
+		icon: CodeIcon,
+		component: VscodeAppView,
+		route: vscodeAppRoute,
+	});
+	toolCard(self, SHOW_TOOL, {
+		describe: () => ({ kind: "tool", verb: messages.message("cardShowed") }),
+		running: () => ({ kind: "tool", verb: messages.message("cardShowing") }),
+		standalone: true,
+		item: ({ call }) => <VscodeCard call={call} />,
+	});
+	homePart(self, { slot: "tile", part: vscodePlugin.id("tile"), component: VscodeTile });
+	self.contribute(Translations, messages.translations);
+});

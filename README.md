@@ -10,6 +10,7 @@ Sebastiaan's personal Pi Roam plugins, kept together in one repository: a Pi Roa
 | [`plugins/quick-archive/`](plugins/quick-archive/) | Archive a session in one click from its sidebar row. |
 | [`plugins/schedule/`](plugins/schedule/) | On a schedule, start a fresh session that does something. |
 | [`plugins/usage/`](plugins/usage/) | A live counter of today's model spend in the sidebar. |
+| [`plugins/vscode/`](plugins/vscode/) | A browser-based VS Code server on This device behind Pi Roam's sign-in and roles. |
 
 Each plugin's folder has its `plugin.json` manifest, its facets and tests, and its own README with what it does
 and how to use it.
