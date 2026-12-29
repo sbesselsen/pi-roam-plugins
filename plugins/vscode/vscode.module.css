@@ -99,19 +99,11 @@
 }
 
 .railDot {
-	background: var(--semantic-color-icon-secondary, #8a8a8a);
+	background: var(--semantic-color-icon-positive, #2ea043);
 	block-size: 8px;
 	border-radius: 50%;
 	flex: none;
 	inline-size: 8px;
-}
-
-.railDot[data-state="running"] {
-	background: var(--semantic-color-icon-positive, #2ea043);
-}
-
-.railDot[data-state="installing"] {
-	background: var(--semantic-color-icon-information, #2f6fed);
 }
 
 .railName {
