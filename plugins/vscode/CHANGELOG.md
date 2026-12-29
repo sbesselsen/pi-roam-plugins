@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased]
+## [0.3.0]
 
 - The Home tile shows only while the reader may use VS Code at the Pi workspace (Use on This device there); anyone
   else gets no tile.
