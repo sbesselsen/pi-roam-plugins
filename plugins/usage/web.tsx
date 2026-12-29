@@ -1,6 +1,7 @@
-// The page facet: the coding rail's Today row, a small box at the bottom of the sidebar (a `CodingRailSections` body
-// group after Archive), showing Pi's live "Today" spend and the OpenRouter account's remaining credit on a single
-// line. Today's part opens its breakdown popover; the day is the reader's local day and re-holds at midnight.
+// The page facet: the coding rail's Usage box at the bottom of the sidebar (a `CodingRailSections` body group after
+// Archive), shaped like the VS Code server box: a euro sign and title, then Pi's live "Today" spend and the OpenRouter
+// account's remaining credit on the detail line. Today's part opens its breakdown popover; the day is the reader's local
+// day and re-holds at midnight.
 
 import { defineFacet, Translations } from "@earendil-works/pi-roam/v1";
 import { Popover, useHeld, useMessages, usePopup } from "@earendil-works/pi-roam/v1/web";
@@ -24,7 +25,7 @@ export default defineFacet((_host, self) => {
 	self.contribute(Translations, messages.translations);
 });
 
-/** The sidebar's one-line box: Pi's Today amount and OpenRouter's remaining credit. */
+/** The sidebar's box, shaped like the VS Code server box: a euro sign and title, then Today and Credit on the detail line. */
 function UsageRailBox() {
 	const { t } = useMessages(messages);
 	const day = useToday();
@@ -41,7 +42,13 @@ function UsageRailBox() {
 			: null;
 	return (
 		<div className={styles.box} data-usage-rail-box="">
-			<div className={styles.row}>
+			<div className={styles.head}>
+				<span aria-hidden="true" className={styles.euro}>
+					€
+				</span>
+				<span className={styles.name}>{t("railTitle")}</span>
+			</div>
+			<div className={styles.detail}>
 				{costs !== null && sessions !== null ? (
 					<TodayPart costs={costs} day={day} sessions={sessions} />
 				) : (
@@ -50,9 +57,6 @@ function UsageRailBox() {
 						<span className={styles.amount}>{t("loading")}</span>
 					</span>
 				)}
-				<span aria-hidden="true" className={styles.sep}>
-					·
-				</span>
 				<span className={styles.item} data-openrouter-credit={remaining ?? ""}>
 					<span className={styles.label}>{t("credit")}</span>
 					<span className={styles.amount} data-openrouter-credit-amount="">

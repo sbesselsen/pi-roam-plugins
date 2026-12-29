@@ -13,22 +13,28 @@ const KILODOLLARS: Intl.NumberFormatOptions = {
 	maximumFractionDigits: 1,
 };
 
-/** An amount as exact as it is worth reading: "$12.40", "$0.031", "$0.00". */
+/** A thin space between the currency sign and the number: "$\u200912.40". */
+function symbolSpace(text: string): string {
+	return text.replace("$", "$\u2009");
+}
+
+/** An amount as exact as it is worth reading: "$\u200912.40", "$\u20090.031", "$\u20090.00". */
 function exactDollars(amount: number): string {
-	return formatNumber(amount, amount === 0 || amount >= 1 ? CENTS : FRACTION);
+	return symbolSpace(formatNumber(amount, amount === 0 || amount >= 1 ? CENTS : FRACTION));
 }
 
 /** The plugin's texts, by key. */
 export const messages = usagePlugin.messages({
 	en: {
+		railTitle: "Usage",
 		today: "Today",
 		/** The row's accessible name: what it is and its exact amount. */
 		todayName: (amount: number) => `Today's cost: ${exactDollars(amount)}`,
 		todayTitle: "Today's cost",
-		costLessThan: (amount: number) => `<${formatNumber(amount, CENTS)}`,
-		costCents: (amount: number) => formatNumber(amount, CENTS),
-		costDollars: (amount: number) => formatNumber(amount, DOLLARS),
-		costCompact: (amount: number) => formatNumber(amount, KILODOLLARS),
+		costLessThan: (amount: number) => symbolSpace(`<${formatNumber(amount, CENTS)}`),
+		costCents: (amount: number) => symbolSpace(formatNumber(amount, CENTS)),
+		costDollars: (amount: number) => symbolSpace(formatNumber(amount, DOLLARS)),
+		costCompact: (amount: number) => symbolSpace(formatNumber(amount, KILODOLLARS)),
 		money: (amount: number) => exactDollars(amount),
 		input: "Input",
 		output: "Output",
@@ -39,13 +45,14 @@ export const messages = usagePlugin.messages({
 		credit: "Credit",
 	},
 	de: {
+		railTitle: "Nutzung",
 		today: "Heute",
 		todayName: (amount: number) => `Kosten heute: ${exactDollars(amount)}`,
 		todayTitle: "Kosten heute",
-		costLessThan: (amount: number) => `<${formatNumber(amount, CENTS)}`,
-		costCents: (amount: number) => formatNumber(amount, CENTS),
-		costDollars: (amount: number) => formatNumber(amount, DOLLARS),
-		costCompact: (amount: number) => formatNumber(amount, KILODOLLARS),
+		costLessThan: (amount: number) => symbolSpace(`<${formatNumber(amount, CENTS)}`),
+		costCents: (amount: number) => symbolSpace(formatNumber(amount, CENTS)),
+		costDollars: (amount: number) => symbolSpace(formatNumber(amount, DOLLARS)),
+		costCompact: (amount: number) => symbolSpace(formatNumber(amount, KILODOLLARS)),
 		money: (amount: number) => exactDollars(amount),
 		input: "Eingabe",
 		output: "Ausgabe",

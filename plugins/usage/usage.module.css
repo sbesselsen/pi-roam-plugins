@@ -1,31 +1,56 @@
 .box {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	font: var(--semantic-typography-ui-secondary, inherit);
+	inline-size: 100%;
+	min-inline-size: 0;
 	padding: 4px var(--rail-row-end, 8px) 4px var(--rail-row-start, 8px);
 }
 
-.row {
-	display: flex;
+.head {
 	align-items: center;
-	justify-content: space-between;
+	display: flex;
 	gap: 6px;
-	inline-size: 100%;
 	min-inline-size: 0;
-	min-block-size: var(--semantic-dimension-size-medium, 28px);
-	padding: 0 4px;
-	color: inherit;
-	font: var(--semantic-typography-ui-secondary, inherit);
+}
+
+/* The leading mark in the 8px column the VS Code box's dot takes, so "Usage" starts where "VS Code server" does. */
+.euro {
+	align-items: center;
+	color: var(--ctp-pink, #f5c2e7);
+	display: inline-flex;
+	flex: none;
+	font-size: 11px;
+	font-weight: 600;
+	inline-size: 8px;
+	justify-content: center;
+	line-height: 1;
+}
+
+.name {
+	flex: 1;
+	min-inline-size: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
 	white-space: nowrap;
 }
 
-@media (width < 48rem) {
-	.row {
-		min-block-size: var(--semantic-dimension-size-large, 40px);
-	}
+.detail {
+	color: var(--semantic-color-text-secondary, inherit);
+	display: flex;
+	font-size: 0.85em;
+	gap: 6px;
+	justify-content: space-between;
+	min-inline-size: 0;
+	padding-inline-start: 14px;
+	white-space: nowrap;
 }
 
 .item {
 	display: inline-flex;
 	align-items: center;
-	gap: 4px;
+	gap: 6px;
 	min-inline-size: 0;
 	padding: 0;
 	border: 0;
@@ -48,19 +73,14 @@ button.item:focus-visible {
 	outline-offset: 0;
 }
 
-.sep {
-	flex: none;
-	opacity: 0.35;
-}
-
 .label {
 	overflow: hidden;
 	text-overflow: ellipsis;
 	white-space: nowrap;
-	opacity: 0.72;
 }
 
 .amount {
+	color: var(--semantic-color-text-primary, inherit);
 	flex: none;
 	font-variant-numeric: tabular-nums;
 	font-weight: 600;
