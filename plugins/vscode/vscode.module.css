@@ -17,25 +17,6 @@
 	width: 100%;
 }
 
-.bar {
-	align-items: center;
-	border-bottom: 1px solid rgba(128, 128, 128, 0.25);
-	display: flex;
-	flex: 0 0 auto;
-	gap: 8px;
-	padding: 6px 10px;
-}
-
-.path {
-	flex: 1;
-	font-family: monospace;
-	font-size: 12px;
-	min-width: 0;
-	overflow: hidden;
-	text-overflow: ellipsis;
-	white-space: nowrap;
-}
-
 .frameWrap {
 	display: flex;
 	flex: 1;

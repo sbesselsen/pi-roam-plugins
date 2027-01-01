@@ -52,7 +52,6 @@ function VscodeAppReady({
 	const [folderInput, setFolderInput] = useState("");
 	const [folderError, setFolderError] = useState<string>();
 	const [picking, setPicking] = useState(false);
-	const [reloadKey, setReloadKey] = useState(0);
 	const [recents, setRecents] = useState<string[]>(() => loadRecents());
 	const install = () => {
 		if (hold.kind !== "ready") return;
@@ -80,10 +79,9 @@ function VscodeAppReady({
 		if (hold.kind !== "ready") return;
 		void action.run((ctx) => hold.held.plain.stop({}, ctx));
 	};
-	const startServer = async () => {
+	const startServer = () => {
 		if (hold.kind !== "ready") return;
-		const result = await action.run((ctx) => hold.held.plain.restart({}, ctx));
-		if (result.kind === "done") setReloadKey((key) => key + 1);
+		void action.run((ctx) => hold.held.plain.restart({}, ctx));
 	};
 
 	if (hold.kind === "loading") return null;
@@ -110,21 +108,6 @@ function VscodeAppReady({
 		const open = route.value;
 		return (
 			<div className={styles.app}>
-				<div className={styles.bar}>
-					<Button hierarchy="tertiary" data-vscode-home="" onClick={() => route.go({ kind: "home" })}>
-						{t("changeFolder")}
-					</Button>
-					<span className={styles.path} title={open.folder}>
-						{open.folder}
-					</span>
-					<ServerControls
-						onReload={() => setReloadKey((key) => key + 1)}
-						onStart={() => void startServer()}
-						onStop={stopServer}
-						pending={action.pending}
-						running={status.running}
-					/>
-				</div>
 				{status.installed ? (
 					<VscodeFrame
 						open={{
@@ -135,7 +118,6 @@ function VscodeAppReady({
 							...(open.primary === "" ? {} : { primary: open.primary }),
 							...(open.secondary === "" ? {} : { secondary: open.secondary }),
 						}}
-						reloadKey={reloadKey}
 						workspace={workspace}
 					/>
 				) : (
@@ -169,7 +151,7 @@ function VscodeAppReady({
 						</Button>
 					</Stack>
 					<ServerControls
-						onStart={() => void startServer()}
+						onStart={startServer}
 						onStop={stopServer}
 						pending={action.pending}
 						running={status.running}
@@ -217,13 +199,11 @@ function ServerControls({
 	pending,
 	onStop,
 	onStart,
-	onReload,
 }: {
 	readonly running: boolean;
 	readonly pending: boolean;
 	readonly onStop: () => void;
 	readonly onStart: () => void;
-	readonly onReload?: () => void;
 }) {
 	const { t } = useMessages(messages);
 	return (
@@ -236,11 +216,6 @@ function ServerControls({
 					<Button hierarchy="tertiary" data-vscode-restart="" pending={pending} onClick={onStart}>
 						{t("restartServer")}
 					</Button>
-					{onReload === undefined ? null : (
-						<Button data-vscode-reload="" hierarchy="tertiary" onClick={onReload}>
-							{t("reload")}
-						</Button>
-					)}
 				</>
 			) : (
 				<Button data-vscode-start="" hierarchy="secondary" pending={pending} onClick={onStart}>

@@ -25,15 +25,7 @@ const READ = ["status"] as const;
 
 type VscodeHeld = Held<typeof Vscode, typeof READ>;
 
-export function VscodeFrame({
-	workspace,
-	open,
-	reloadKey = 0,
-}: {
-	readonly workspace: WorkspaceId;
-	readonly open: FrameOpen;
-	readonly reloadKey?: number;
-}) {
+export function VscodeFrame({ workspace, open }: { readonly workspace: WorkspaceId; readonly open: FrameOpen }) {
 	const { t } = useMessages(messages);
 	const hold = useHeld(Vscode, { workspace }, READ);
 	switch (hold.kind) {
@@ -53,19 +45,11 @@ export function VscodeFrame({
 				</Stack>
 			);
 		case "ready":
-			return <ReadyFrame held={hold.held} open={open} reloadKey={reloadKey} />;
+			return <ReadyFrame held={hold.held} open={open} />;
 	}
 }
 
-function ReadyFrame({
-	held,
-	open,
-	reloadKey,
-}: {
-	readonly held: VscodeHeld;
-	readonly open: FrameOpen;
-	readonly reloadKey: number;
-}) {
+function ReadyFrame({ held, open }: { readonly held: VscodeHeld; readonly open: FrameOpen }) {
 	const { t } = useMessages(messages);
 	const action = useAction(held);
 	const openRef = useRef(held.plain.open);
@@ -75,7 +59,6 @@ function ReadyFrame({
 	const [url, setUrl] = useState<string>();
 	const [error, setError] = useState<string>();
 	const { folder, file, line, column, primary, secondary } = open;
-	// biome-ignore lint/correctness/useExhaustiveDependencies: `reloadKey` asks for a fresh entry address.
 	useEffect(() => {
 		let cancelled = false;
 		setUrl(undefined);
@@ -99,7 +82,7 @@ function ReadyFrame({
 		return () => {
 			cancelled = true;
 		};
-	}, [folder, file, line, column, primary, secondary, reloadKey]);
+	}, [folder, file, line, column, primary, secondary]);
 	if (error !== undefined) {
 		return (
 			<Stack gap="small">

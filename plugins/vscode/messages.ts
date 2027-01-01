@@ -27,8 +27,6 @@ export const messages = vscodePlugin.messages({
 		installFailed: "Installing code-server failed",
 		retry: "Try again",
 		// The editor frame.
-		changeFolder: "Change folder",
-		reload: "Reload VS Code",
 		stopServer: "Stop server",
 		startServer: "Start server",
 		restartServer: "Restart server",
@@ -79,8 +77,6 @@ export const messages = vscodePlugin.messages({
 		installed: "Installiert",
 		installFailed: "Installieren von code-server fehlgeschlagen",
 		retry: "Erneut versuchen",
-		changeFolder: "Ordner wechseln",
-		reload: "VS Code neu laden",
 		stopServer: "Server stoppen",
 		startServer: "Server starten",
 		restartServer: "Server neu starten",

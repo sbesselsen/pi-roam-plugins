@@ -36,8 +36,8 @@ A browser-based VS Code server on This device, behind Pi Roam's sign-in, roles a
   person Editor at Global), the same as This device's machine rule.
 - **Persistence**: extensions, settings and the installed binary live outside the Pi's data folder and survive
   updates/restarts. The running code-server process starts lazily on first use and stays running until stopped: the
-  app's action bar (and its start screen) has **Stop server**, **Restart server** / **Start server** and **Reload VS
-  Code** controls (the sidebar box has Stop and Restart while running); the process also stops on an apply or server stop, and a stale
+  start screen has **Stop server**, **Restart server** / **Start server** controls (the sidebar box has Stop and
+  Restart while running); the process also stops on an apply or server stop, and a stale
   process left by a crash is stopped on the next start. The next use starts it again. CPU (percent of one core) and
   resident memory are sampled every two seconds from the process group's `/proc` entries on Linux (or `ps` on macOS).
 

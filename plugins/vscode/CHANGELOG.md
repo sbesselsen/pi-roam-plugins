@@ -1,5 +1,9 @@
 # Changelog
 
+## [Unreleased]
+
+- Removed the action bar above the VS Code editor; the start screen and the sidebar box keep the server controls.
+
 ## [0.3.0]
 
 - The Home tile shows only while the reader may use VS Code at the Pi workspace (Use on This device there); anyone
