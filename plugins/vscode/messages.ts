@@ -26,6 +26,9 @@ export const messages = vscodePlugin.messages({
 		installed: "Installed",
 		installFailed: "Installing code-server failed",
 		retry: "Try again",
+		// The mark floating over the editor frame.
+		home: "Home",
+		account: (name: string) => `${name}, your settings`,
 		// The editor frame.
 		stopServer: "Stop server",
 		startServer: "Start server",
@@ -77,6 +80,8 @@ export const messages = vscodePlugin.messages({
 		installed: "Installiert",
 		installFailed: "Installieren von code-server fehlgeschlagen",
 		retry: "Erneut versuchen",
+		home: "Startseite",
+		account: (name: string) => `${name}, deine Einstellungen`,
 		stopServer: "Server stoppen",
 		startServer: "Server starten",
 		restartServer: "Server neu starten",

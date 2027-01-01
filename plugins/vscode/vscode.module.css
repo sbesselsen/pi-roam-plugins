@@ -17,12 +17,71 @@
 	width: 100%;
 }
 
+.frameShell {
+	display: flex;
+	flex: 1;
+	min-height: 0;
+	min-width: 0;
+	position: relative;
+	width: 100%;
+}
+
 .frameWrap {
 	display: flex;
 	flex: 1;
 	min-height: 0;
 	min-width: 0;
 	width: 100%;
+}
+
+/* The little Pi mark and the person's name floating over the editor's top left while the chrome is hidden. */
+.pill {
+	align-items: center;
+	background: var(--semantic-color-background-surface, rgba(30, 30, 46, 0.85));
+	border: var(--semantic-dimension-border-width-default, 1px) solid var(--semantic-color-border-subtle, transparent);
+	border-radius: 999px;
+	box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+	box-sizing: border-box;
+	color: var(--semantic-color-text-primary, #cdd6f4);
+	display: inline-flex;
+	font: var(--semantic-typography-ui-secondary, inherit);
+	gap: 6px;
+	inline-size: fit-content;
+	inset-block-start: 4px;
+	inset-inline-start: 8px;
+	max-inline-size: 14rem;
+	opacity: 0.8;
+	padding-block: 3px;
+	padding-inline: 6px 10px;
+	position: absolute;
+	transition: opacity 120ms ease;
+	z-index: 2;
+}
+
+.pill:hover,
+.pill:focus-within {
+	opacity: 1;
+}
+
+.pillMark {
+	align-items: center;
+	color: inherit;
+	display: inline-flex;
+	flex: none;
+	text-decoration: none;
+}
+
+.pillName {
+	color: inherit;
+	min-inline-size: 0;
+	overflow: hidden;
+	text-decoration: none;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.pillName:hover {
+	text-decoration: underline;
 }
 
 .frame {

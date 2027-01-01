@@ -3,6 +3,8 @@
 ## [Unreleased]
 
 - Removed the action bar above the VS Code editor; the start screen and the sidebar box keep the server controls.
+- While the editor frame is open, Pi Roam's top ribbon is hidden; a small floating pill with Pi's mark (to Home) and the
+  person's name (their settings) sits at the editor's top left. The start and install screens keep the ribbon.
 
 ## [0.3.0]
 

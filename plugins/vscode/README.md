@@ -5,7 +5,9 @@ A browser-based VS Code server on This device, behind Pi Roam's sign-in, roles a
 ## What it adds
 
 - **The VS Code app** (`sbesselsen.vscode.app`, on Home and in Switch app): pick a folder on This device and open
-  code-server in a frame of Pi's own origin, at that folder. A path can also be in the address: the app's piece is
+  code-server in a frame of Pi's own origin, at that folder. While the editor frame is open, Pi Roam's top ribbon is
+  hidden and a small pill floats at the editor's top left: Pi's mark (a link to Home) and the person's name (their
+  settings); the start and install screens keep the ribbon. A path can also be in the address: the app's piece is
   `~open/<encoded folder, file/diff>`; recents and the folder picker are the nicer way. The frame is reloaded when the
   folder or file changes; the app opens at any workspace, and the permission is the machine rule there (Use on This
   device: an Editor role at that place).

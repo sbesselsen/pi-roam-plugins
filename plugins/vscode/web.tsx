@@ -22,6 +22,9 @@ export default defineFacet((_host, self) => {
 		icon: CodeIcon,
 		component: VscodeAppView,
 		route: vscodeAppRoute,
+		// No Pi Roam ribbon over the editor: the app hides the chrome while the VS Code frame is up and draws its own
+		// little Pi mark and the person's name at the top left (`VscodePill`).
+		chrome: "app",
 	});
 	toolCard(self, SHOW_TOOL, {
 		describe: () => ({ kind: "tool", verb: messages.message("cardShowed") }),

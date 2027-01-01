@@ -14,12 +14,14 @@ import {
 	useMessages,
 	useWorkspace,
 } from "@earendil-works/pi-roam/v1/web";
+import { useChrome } from "@earendil-works/pi-roam/v1/web/chrome";
 import { FolderPicker } from "@earendil-works/pi-roam/v1/web/files";
-import { useEffect, useRef, useState } from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 import { Vscode, type VscodeStatus } from "./contract.ts";
 import { messages } from "./messages.ts";
 import styles from "./vscode.module.css";
 import { VscodeFrame } from "./vscode-frame.tsx";
+import { VscodePill } from "./vscode-pill.tsx";
 import { openRoute, type VscodeRouteValue } from "./vscode-route.ts";
 
 const INFO = ["info"] as const;
@@ -30,12 +32,22 @@ export function VscodeAppView({ root, focus, route }: AppProps<VscodeRouteValue>
 	const wantPi = root === null && focus?.kind !== "workspace";
 	const pi = useWorkspace(wantPi ? PI_WORKSPACE : undefined, INFO);
 	if (wantPi) {
-		if (pi.kind === "unavailable") return <NotAvailable />;
-		if (pi.kind === "failed") return <ErrorLine text={pi.error} />;
+		if (pi.kind === "unavailable")
+			return (
+				<ChromeOn>
+					<NotAvailable />
+				</ChromeOn>
+			);
+		if (pi.kind === "failed")
+			return (
+				<ChromeOn>
+					<ErrorLine text={pi.error} />
+				</ChromeOn>
+			);
 	}
 	const piId = pi.kind === "ready" ? pi.held.data.info.workspace : undefined;
 	const workspace = focus?.kind === "workspace" ? focus.workspace : (root ?? piId);
-	if (workspace === undefined) return null;
+	if (workspace === undefined) return <ChromeOn>{null}</ChromeOn>;
 	return <VscodeAppReady key={workspace} workspace={workspace} route={route} />;
 }
 
@@ -49,6 +61,11 @@ function VscodeAppReady({
 	const { t } = useMessages(messages);
 	const hold = useHeld(Vscode, { workspace }, READ);
 	const action = useAction(hold.kind === "ready" ? hold.held : undefined);
+	// The ribbon is hidden while the editor frame is (or is about to be) drawn; the start and install screens keep it.
+	const framing =
+		route.value.kind === "open" &&
+		(hold.kind === "loading" || (hold.kind === "ready" && hold.held.data.status.installed));
+	useChrome(!framing);
 	const [folderInput, setFolderInput] = useState("");
 	const [folderError, setFolderError] = useState<string>();
 	const [picking, setPicking] = useState(false);
@@ -84,7 +101,15 @@ function VscodeAppReady({
 		void action.run((ctx) => hold.held.plain.restart({}, ctx));
 	};
 
-	if (hold.kind === "loading") return null;
+	if (hold.kind === "loading") {
+		return (
+			<div className={styles.app}>
+				<div className={styles.start}>
+					<Text>{t("loading")}</Text>
+				</div>
+			</div>
+		);
+	}
 	if (hold.kind === "unavailable") {
 		return (
 			<div className={styles.start}>
@@ -109,17 +134,20 @@ function VscodeAppReady({
 		return (
 			<div className={styles.app}>
 				{status.installed ? (
-					<VscodeFrame
-						open={{
-							folder: open.folder,
-							...(open.file === "" ? {} : { file: open.file }),
-							...(open.line > 0 ? { line: open.line } : {}),
-							...(open.column > 0 ? { column: open.column } : {}),
-							...(open.primary === "" ? {} : { primary: open.primary }),
-							...(open.secondary === "" ? {} : { secondary: open.secondary }),
-						}}
-						workspace={workspace}
-					/>
+					<div className={styles.frameShell}>
+						<VscodeFrame
+							open={{
+								folder: open.folder,
+								...(open.file === "" ? {} : { file: open.file }),
+								...(open.line > 0 ? { line: open.line } : {}),
+								...(open.column > 0 ? { column: open.column } : {}),
+								...(open.primary === "" ? {} : { primary: open.primary }),
+								...(open.secondary === "" ? {} : { secondary: open.secondary }),
+							}}
+							workspace={workspace}
+						/>
+						<VscodePill />
+					</div>
 				) : (
 					<div className={styles.start}>{installPanel}</div>
 				)}
@@ -192,6 +220,12 @@ function VscodeAppReady({
 			)}
 		</div>
 	);
+}
+
+/** Shows the chrome while mounted: the app hides it only while the editor frame is up. */
+function ChromeOn({ children }: { readonly children: ReactNode }) {
+	useChrome(true);
+	return <>{children}</>;
 }
 
 function ServerControls({
